@@ -5,7 +5,36 @@ const isValidId = (id) => mongoose.Types.ObjectId.isValid(id);
 
 export const getProducts = async (req, res) => {
   try {
-    const products = await Product.find();
+    const { category, minPrice, maxPrice } = req.query;
+    const filter = {};
+
+    if (typeof category === "string" && category.trim() !== "") {
+      filter.category = category.trim();
+    }
+
+    if (minPrice !== undefined && minPrice !== "") {
+      const parsedMin = Number(minPrice);
+      if (Number.isNaN(parsedMin)) {
+        return res
+          .status(400)
+          .json({ message: "minPrice must be a valid number" });
+      }
+      filter.price = filter.price || {};
+      filter.price.$gte = parsedMin;
+    }
+
+    if (maxPrice !== undefined && maxPrice !== "") {
+      const parsedMax = Number(maxPrice);
+      if (Number.isNaN(parsedMax)) {
+        return res
+          .status(400)
+          .json({ message: "maxPrice must be a valid number" });
+      }
+      filter.price = filter.price || {};
+      filter.price.$lte = parsedMax;
+    }
+
+    const products = await Product.find(filter);
     res.status(200).json(products);
   } catch (err) {
     res
