@@ -1,4 +1,6 @@
 import { Router } from "express";
+import { authenticate, adminOnly } from "../middleware/auth.js";
+
 import {
   getProducts,
   getProductById,
@@ -11,8 +13,8 @@ const router = Router();
 
 router.get("/", getProducts);
 router.get("/:id", getProductById);
-router.post("/", createProduct);
-router.patch("/:id", updateProduct);
-router.delete("/:id", deleteProduct);
+router.post("/", authenticate, adminOnly, createProduct);
+router.patch("/:id", authenticate, adminOnly, updateProduct);
+router.delete("/:id", authenticate, adminOnly, deleteProduct);
 
 export default router;
