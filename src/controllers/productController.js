@@ -56,7 +56,9 @@ export const getProductById = async (req, res) => {
     }
     res.status(200).json(product);
   } catch (err) {
-    res.status(500).json({ message: "Failed to fetch product", error: err.message });
+    res
+      .status(500)
+      .json({ message: "Failed to fetch product", error: err.message });
   }
 };
 
@@ -78,7 +80,7 @@ export const updateProduct = async (req, res) => {
   }
   try {
     const updated = await Product.findByIdAndUpdate(id, req.body, {
-      new: true,
+      returnDocument: "after",
       runValidators: true,
     });
     if (!updated) {
@@ -86,7 +88,9 @@ export const updateProduct = async (req, res) => {
     }
     res.status(200).json(updated);
   } catch (err) {
-    res.status(400).json({ message: "Failed to update product", error: err.message });
+    res
+      .status(400)
+      .json({ message: "Failed to update product", error: err.message });
   }
 };
 
@@ -103,8 +107,8 @@ export const deleteProduct = async (req, res) => {
     }
     res.status(200).json({ message: "Product deleted", id: deleted._id });
   } catch (err) {
-    res.status(500).json({ message: "Failed to delete product", error: err.message });
+    res
+      .status(500)
+      .json({ message: "Failed to delete product", error: err.message });
   }
 };
-
-
